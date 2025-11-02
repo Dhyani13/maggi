@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --light-bg: #eff1f5; --light-surface: #ffffff; --light-text: #4c4f69; --light-accent: #1e66f5; --light-danger: #d20f39;
+        --dark-bg: #1e1e2e; --dark-surface: #313244; --dark-text: #cdd6f4; --dark-accent: #89b4fa; --dark-danger: #f38ba8;
+    }
+    body { font-family: 'Inter', sans-serif; }
+    /* Force dark mode styles on form elements to override browser defaults */
+    .dark input[type="text"],
+    .dark input[type="password"],
+    .dark input[type="number"],
+    .dark textarea {
+        color: var(--dark-text);
+        background-color: var(--dark-bg);
+    }
+}
+
+@layer components {
+    .btn { @apply px-6 py-3 rounded-lg font-bold font-mono transition-all duration-300 focus:outline-none focus:ring-4 transform hover:scale-105; }
+    .btn-primary { @apply bg-light-accent text-white hover:bg-opacity-90 focus:ring-light-accent/50 dark:bg-dark-accent dark:text-dark-bg dark:hover:bg-opacity-90 dark:focus:ring-dark-accent/50; }
+    .btn-secondary { @apply bg-light-surface text-light-accent border border-light-accent/50 hover:bg-light-accent/10 focus:ring-light-accent/50 dark:bg-dark-surface dark:text-dark-accent dark:border-dark-accent/50 dark:hover:bg-dark-accent/10 dark:focus:ring-dark-accent/50; }
+    .btn-danger { @apply bg-light-danger text-white hover:bg-opacity-90 focus:ring-light-danger/50 dark:bg-dark-danger dark:text-dark-bg dark:hover:bg-opacity-90 dark:focus:ring-dark-danger/50; }
+    .card { @apply bg-light-surface dark:bg-dark-surface rounded-lg shadow-lg overflow-hidden border border-light-accent/10 dark:border-dark-accent/10; }
+    .form-input { @apply w-full px-4 py-3 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-accent/20 dark:border-dark-accent/20 focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent transition-all; }
+    .nav-link { @apply font-mono relative text-light-text dark:text-dark-text hover:text-light-accent dark:hover:text-dark-accent transition-colors; }
+    .nav-link::after { @apply content-[''] absolute bottom-[-4px] left-0 w-0 h-0.5 bg-light-accent dark:bg-dark-accent transition-all duration-300; }
+    .nav-link:hover::after, .nav-link.active::after { @apply w-full; }
+    .nav-link.active { @apply text-light-accent dark:text-dark-accent; }
+    .mobile-nav-link { @apply block py-2 px-4 text-lg font-mono hover:bg-light-accent/10 dark:hover:bg-dark-accent/10 rounded-md; }
+    .mobile-nav-link.active { @apply bg-light-accent/10 dark:bg-dark-accent/10 text-light-accent dark:text-dark-accent; }
+    .theme-toggle-btn { @apply p-2 rounded-full text-light-text dark:text-dark-text hover:bg-light-accent/10 dark:hover:bg-dark-accent/10 transition-colors; }
+}
+
+@layer utilities {
+    @keyframes fade-in-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in-down { animation: fade-in-down 0.5s ease-out forwards; }
+    .animate-fade-in-up { animation: fade-in-up 0.5s ease-out forwards; }
+}
+

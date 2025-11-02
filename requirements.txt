@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymongo
+python-jose[cryptography]
+passlib[bcrypt]
+certifi
+motor
+python-multipart
+bcrypt==4.0.1
